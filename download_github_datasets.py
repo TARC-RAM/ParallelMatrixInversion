@@ -23,7 +23,7 @@ def safe_members(tf):
   if m.isfile(): yield m
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--sequential',type=Path,default=None);p.add_argument('--max-dimension',type=int,default=4096);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--sequential',type=Path,default=None);p.add_argument('--max-dimension',type=int,default=4096);p.add_argument('--limit',type=int,default=None,help='Optional small transfer/conversion validation subset');a=p.parse_args()
  out=a.output.resolve();out.mkdir(parents=True,exist_ok=True); bundle=out/'suitesparse-originals.tar.gz';catalogfile=out/'dataset_manifest.csv'
  parts=[]
  for i in range(BUNDLE_PARTS):
@@ -49,6 +49,7 @@ def main():
     elif len(files)!=1: raise ValueError(f"Unable to identify original Matrix Market file for {metadata['dataset_id']}")
     mtxpath=originals/f"{metadata['dataset_id']}.mtx";mtxpath.write_bytes(inner.extractfile(files[0]).read())
    rows.append({'dataset_id':metadata['dataset_id'],'name':metadata['name'],'source':'SuiteSparse Matrix Collection','webpage':metadata['source_url'],'download_url':metadata['download_url'],'license':metadata['license'],'path':str(mtxpath)})
+ if a.limit is not None: rows=rows[:max(0,a.limit)]
  records,rejected=convert(rows,out,a.max_dimension)
  # Native Sequential verification is optional for preparation-only use, but when
  # supplied it is a strict gate. The native tolerance is never changed here.
