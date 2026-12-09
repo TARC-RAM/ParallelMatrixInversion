@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="ParallelMatrixInversion.vcxproj" Id="323f6787-7e7d-4240-a80f-38862c09238b" />
+  <Project Path="Sequential.vcxproj" Id="198b9392-1c26-43f5-98d9-2557c7d61716" />
+  <Project Path="OpenMP.vcxproj" Id="18236f31-a3aa-468a-a6c6-afeb9c206c8c" />
+  <Project Path="MPI.vcxproj" Id="3164a4dc-6563-4594-a96b-2598cfba727d" />
+</Solution>
